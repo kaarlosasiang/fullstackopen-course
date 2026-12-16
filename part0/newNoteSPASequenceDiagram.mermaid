@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant browser
+    participant server
+
+    Note right of browser: User types a note and clicks Save
+
+    Note right of browser: The form's submit handler calls preventDefault() so the page doesn't reload
+
+    Note right of browser: spa.js creates the note object, adds it to the notes list, and redraws the notes on the page
+
+    browser->>server: POST https://studies.cs.helsinki.fi/exampleapp/new_note_spa
+    Note right of browser: Request body is JSON { "content": "...", "date": "..." } with Content-Type: application/json
+    activate server
+    server-->>browser: 201 Created
+    deactivate server
+
+    Note right of browser: The browser stays on the same page and makes no further requests
